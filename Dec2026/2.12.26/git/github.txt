@@ -1,0 +1,13 @@
+git is a software
+github is an application
+
+git is a version controller system.
+git is said to track the changes happens in the project directory(folder).
+
+commands used in git
+
+1.git version            :    git --version
+2.check our 
+mailid,and details       :    git config --list
+3.assigning name         :    git config --global user.name ""
+4.assigning mail         :    git config --global user.email ""
