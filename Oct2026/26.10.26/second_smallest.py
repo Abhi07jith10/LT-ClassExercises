@@ -10,6 +10,7 @@ for i in num:
     if i <smallest:
         second_smallest=smallest
         smallest=i
-    elif i <second_smallest and i >smallest:
+    elif i>smallest and (second_smallest==smallest or i<second_smallest):
         second_smallest=i
-print(second_smallest)
+
+print(second_smallest)  # 2

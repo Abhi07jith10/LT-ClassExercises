@@ -5,10 +5,12 @@ db=mysql.connector.connect(
     user = "root",
     password = "root",
     database = "TechMart_DB")
-print("connecstion success")
+print("connection success")
 
 cursor=db.cursor()
 query="show tables"
 cursor.execute(query)
 for i in cursor.fetchall():
     print(i)
+
+

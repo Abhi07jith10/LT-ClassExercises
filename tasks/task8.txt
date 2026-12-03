@@ -1,0 +1,48 @@
+Part 1: Database & Table Setup Instructions
+Create a new database named TechMart_DB and select it for use.
+Create a table named Orders inside TechMart_DB with the 8 fields specified in the schema
+below.
+Insert 10 sample records into the Orders table using realistic customer names, Kerala cities
+(e.g., Kochi, Trivandrum, Calicut, Thrissur, Kottayam), electronics products, categories, quantities,
+prices, and dates
+
+
+create database TechMart_DB;
+use TechMart_DB;
+create table orders (
+     id int AUTO_INCREMENT PRIMARY KEY,
+     customer_name varchar(50) NOT NULL,
+     city varchar(30),
+     product_name varchar(50) NOT NULL,
+     category VARCHAR(30),
+     quantity INT,
+     unit_price DECIMAL(10, 2),
+     order_date date
+	);
+INSERT INTO orders
+(customer_name, city, product_name, category, quantity, unit_price, order_date)
+VALUES
+('Arun Kumar', 'Trivandrum', 'Laptop', 'Computers', 1, 55000.00, '2026-01-05'),
+('Meera Nair', 'Kochi', 'Wireless Mouse', 'Accessories', 2, 799.00, '2026-01-12'),
+('Rahul Das', 'Calicut', 'Smartphone', 'Mobiles', 1, 24999.00, '2026-01-20'),
+('Sneha Pillai', 'Trivandrum', 'Keyboard', 'Accessories', 3, 1499.00, '2026-02-03'),
+('Vishnu Raj', 'Kozhikode', 'Monitor', 'Computers', 2, 8999.00, '2026-02-14'),
+('Anjali Menon', 'Kochi', 'Headphones', 'Audio', 1, 3499.00, '2026-02-28'),
+('Kiran Joseph', 'Chennai', 'Tablet', 'Mobiles', 1, 18999.00, '2026-03-07'),
+('Divya Nair', 'Trivandrum', 'Bluetooth Speaker', 'Audio', 2, 2499.00, '2026-03-15'),
+('Faisal Ahmed', 'Bangalore', 'External SSD', 'Storage', 1, 6499.00, '2026-03-22'),
+('Lakshmi Das', 'Kochi', 'Webcam', 'Accessories', 4, 1999.00, '2026-04-01');
+-- Display all columns and records from the Orders table.
+select * from orders;
+-- Retrieve only the customer_name , product_name , and unit_price of all orders
+select customer_name,product_name,unit_price from orders;
+-- List all orders placed by customers from Kochi 
+select * from orders where city="Kochi";
+-- Find the product_name and unit_price of items costing more than 10,000
+select product_name,unit_price from orders where unit_price>10000;
+-- Display all orders belonging to the Accessories category that were placed from Kochi.
+ SELECT * FROM orders WHERE category = 'Accessories' AND city = 'Kochi';
+ -- Retrieve all orders placed from either Trivandrum or Calicut.
+SELECT * FROM orders WHERE city = 'Trivandrum' OR city = 'Kozhikode';
+-- Find all orders where the customer_name starts with the letter 'A'.
+select * from orders where customer_name
